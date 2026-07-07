@@ -2,15 +2,24 @@ import { createTimeline, type Timeline } from 'animejs'
 import { LAYERS } from '../data'
 import type { SatPartId } from '../data/types'
 import { ALL_PART_IDS } from '../satellite/partIds'
-import { POSES } from '../three/poses'
+import { POSES, SCENE_POSE } from '../three/poses'
 import { orbitalStore } from '../state/orbitalStore'
-import { HERO_SEGMENT, LAYER_SEGMENT, layerLabel, layerTime } from './constants'
+import {
+  CAM_DOLLY_PEAK,
+  EXPLODE_ENVELOPE,
+  HERO_SEGMENT,
+  LAYER_SEGMENT,
+  layerLabel,
+  layerTime,
+} from './constants'
 
 /**
  * One paused timeline holds the entire deconstruction. Every layer segment
- * tweens all 12 part POSES to that layer's stance: featured parts explode
- * outward (t→1) at full presence (dim→0), the rest return home and fade.
- * The final layer (companies) re-assembles the vehicle at full brightness.
+ * moves all 12 part POSES along a single, monotonic "openness" envelope
+ * (see EXPLODE_ENVELOPE): each section takes the vehicle further apart, ending
+ * fully exploded at companies. Featured parts stay bright (dim→0); the rest
+ * fade back (dim→1). Because every part tracks the same one-way curve, pieces
+ * only ever drift outward — the assembly never snaps home between sections.
  *
  * Targets are plain pose objects; the three.js render loop applies them.
  * Scroll (cinematic) and proxy-seek (docked) both drive THIS object —
@@ -43,21 +52,22 @@ export function buildMasterTimeline(): Timeline {
     const t = layerTime(i)
     tl.label(layerLabel(i), t)
     const featured = new Set<SatPartId>(layer.satPartIds)
-    const reassembled = layer.id === 'companies'
 
     ALL_PART_IDS.forEach((partId) => {
       const isFeatured = featured.has(partId)
-      const explode = isFeatured && !reassembled
       tl.add(
         POSES[partId],
         {
-          t: explode ? 1 : 0,
+          t: EXPLODE_ENVELOPE[i],
           dim: isFeatured ? 0 : 1,
           duration: LAYER_SEGMENT * 0.72,
         },
         t,
       )
     })
+
+    // subtle dolly-out that grows as the vehicle spreads apart
+    tl.add(SCENE_POSE, { camDolly: CAM_DOLLY_PEAK * EXPLODE_ENVELOPE[i], duration: LAYER_SEGMENT * 0.72 }, t)
   })
 
   return tl
