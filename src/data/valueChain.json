@@ -1,0 +1,182 @@
+{
+  "nodes": [
+    {
+      "id": "vc-metals", "label": "STRUCTURAL METALS", "layerId": "raw-materials", "x": 90, "y": 140, "kind": "material",
+      "fn": "Aerospace aluminum, titanium and carbon-fiber feedstock, machined and laid up into primary structure.",
+      "market": "Aerospace-grade titanium alone is a ~$5B/yr market; structure is 20–25% of vehicle dry mass.",
+      "bottleneck": "Aerospace titanium supply — over half of western supply traced to Russian VSMPO before 2022; forging lead times now stretch 12+ months.",
+      "industries": ["MINING", "SPECIALTY METALLURGY", "COMPOSITES"],
+      "companyIds": ["redwire"]
+    },
+    {
+      "id": "vc-semis", "label": "III-V SEMICONDUCTORS", "layerId": "raw-materials", "x": 90, "y": 290, "kind": "material",
+      "fn": "GaAs-on-germanium epitaxial wafers for ~30%-efficient solar cells; gallium nitride for RF power amplifiers.",
+      "market": "Space photovoltaics ~$1B/yr; GaN RF for space growing double-digit with phased-array demand.",
+      "bottleneck": "A handful of epitaxy houses worldwide; germanium substrates are effectively a duopoly (Umicore, AXT). China controls most raw gallium.",
+      "industries": ["SEMICONDUCTORS", "PHOTOVOLTAICS", "RARE METALS"],
+      "companyIds": ["rocket-lab"]
+    },
+    {
+      "id": "vc-propellants", "label": "PROPELLANTS", "layerId": "raw-materials", "x": 90, "y": 440, "kind": "material",
+      "fn": "Hydrazine and green monopropellants for chemical thrusters; xenon and krypton noble gases for electric propulsion.",
+      "market": "Satellite propellant is a ~$300M/yr niche with outsized schedule leverage.",
+      "bottleneck": "Global xenon output is under 100 tonnes a year as a byproduct of steelmaking air separation — one mega-constellation order moves the market price.",
+      "industries": ["INDUSTRIAL GASES", "SPECIALTY CHEMICALS"],
+      "companyIds": []
+    },
+    {
+      "id": "vc-power", "label": "POWER SYSTEMS", "layerId": "components", "x": 265, "y": 110, "kind": "component",
+      "fn": "Solar arrays, battery packs, and power management units regulating generation, storage and distribution.",
+      "market": "Satellite power subsystems ~$3B/yr, scaling with constellation build rates.",
+      "bottleneck": "Triple-junction cell lines are booked years ahead; array deployment mechanisms remain the top single-point mission risk.",
+      "industries": ["SOLAR", "BATTERIES", "POWER ELECTRONICS"],
+      "companyIds": ["redwire", "rocket-lab"]
+    },
+    {
+      "id": "vc-gnc", "label": "GNC / ATTITUDE", "layerId": "components", "x": 265, "y": 250, "kind": "component",
+      "fn": "Star trackers, IMUs, reaction wheels and torque rods — the sensors and actuators that point the vehicle.",
+      "market": "~$1.5B/yr merchant GNC market riding smallsat proliferation.",
+      "bottleneck": "Radiation-tolerant precision sensors; reaction-wheel bearing life still ends missions (Kepler, FUSE).",
+      "industries": ["PRECISION OPTICS", "MEMS", "MOTORS"],
+      "companyIds": ["honeywell-aero", "rocket-lab", "redwire"]
+    },
+    {
+      "id": "vc-rf", "label": "RF / COMMS", "layerId": "components", "x": 265, "y": 390, "kind": "component",
+      "fn": "Software-defined radios, phased-array antennas, and optical inter-satellite laser terminals.",
+      "market": "~$4B/yr and accelerating — every proliferated constellation is a mesh network.",
+      "bottleneck": "GaN MMIC fab capacity; laser terminal interoperability standards (SDA OCT) still settling.",
+      "industries": ["RF ELECTRONICS", "PHOTONICS", "ANTENNAS"],
+      "companyIds": ["mynaric", "l3harris", "ast-spacemobile"]
+    },
+    {
+      "id": "vc-thrusters", "label": "ELECTRIC PROPULSION", "layerId": "components", "x": 265, "y": 510, "kind": "component",
+      "fn": "Hall-effect and ion thrusters with power processing units for orbit raising, station-keeping and deorbit.",
+      "market": "~$1B/yr, displacing chemical for most LEO station-keeping.",
+      "bottleneck": "Power processing unit electronics; qualifying cheaper propellants (krypton, argon) against cathode erosion.",
+      "industries": ["PLASMA PHYSICS", "POWER ELECTRONICS"],
+      "companyIds": ["rocket-lab", "l3harris"]
+    },
+    {
+      "id": "vc-bus", "label": "SATELLITE BUS", "layerId": "spacecraft-systems", "x": 445, "y": 190, "kind": "system",
+      "fn": "The integrated platform — structure, power, GNC, thermal and C&DH — that hosts any payload.",
+      "market": "Bus manufacturing ~$8B/yr, shifting from bespoke craft to product lines.",
+      "bottleneck": "Integration and test throughput: thermal-vac chambers and vibration tables are the industry's shared queue.",
+      "industries": ["SYSTEMS INTEGRATION", "AIT FACILITIES"],
+      "companyIds": ["york-space", "airbus-ds", "maxar", "lockheed"]
+    },
+    {
+      "id": "vc-payload", "label": "PAYLOAD", "layerId": "spacecraft-systems", "x": 445, "y": 360, "kind": "system",
+      "fn": "The revenue instrument: imaging telescopes, SAR antennas, RF-sensing packages, or transponder banks.",
+      "market": "30–60% of vehicle cost; payload capability defines the top line.",
+      "bottleneck": "Focal-plane detector supply and precision optics polishing — months-long single-vendor queues.",
+      "industries": ["OPTICS", "DETECTORS", "RADAR"],
+      "companyIds": ["planet", "iceye", "maxar", "blacksky"]
+    },
+    {
+      "id": "vc-launch", "label": "LAUNCH SERVICES", "layerId": "launch-infra", "x": 620, "y": 275, "kind": "infra",
+      "fn": "Payload integration, range operations, and the ride to orbit — reusability collapsed the price an order of magnitude.",
+      "market": "~$15B/yr; small relative to what it unlocks above it.",
+      "bottleneck": "Heavy-lift capacity before Starship reaches cadence; pad turnaround and range scheduling.",
+      "industries": ["LAUNCH", "RANGE OPS", "INSURANCE"],
+      "companyIds": ["spacex", "rocket-lab", "ula", "blue-origin", "firefly", "arianespace"]
+    },
+    {
+      "id": "vc-groundsta", "label": "GROUND STATIONS", "layerId": "ground-infra", "x": 790, "y": 160, "kind": "infra",
+      "fn": "Global antenna networks handling telemetry, command, and bulk data downlink — 8–12 minute LEO contact windows.",
+      "market": "Ground-station-as-a-service ~$500M/yr inside a ~$150B ground segment.",
+      "bottleneck": "Polar site licensing and spectrum coordination; Ka-band antenna installs lag constellation growth.",
+      "industries": ["ANTENNAS", "SITE OPS", "SPECTRUM"],
+      "companyIds": ["ksat", "aws-ground", "viasat"]
+    },
+    {
+      "id": "vc-missionctl", "label": "MISSION CONTROL", "layerId": "ground-infra", "x": 790, "y": 300, "kind": "infra",
+      "fn": "Fleet operations: commanding, health monitoring, orbit maintenance and collision avoidance.",
+      "market": "Operations software ~$1B/yr and consolidating around virtualized stacks.",
+      "bottleneck": "Trained operators don't scale to 10,000-satellite fleets — autonomy is the forced move.",
+      "industries": ["OPS SOFTWARE", "SSA", "AUTONOMY"],
+      "companyIds": ["kratos", "spacex", "leolabs"]
+    },
+    {
+      "id": "vc-cloud", "label": "CLOUD DOWNLINK", "layerId": "ground-infra", "x": 790, "y": 440, "kind": "infra",
+      "fn": "Virtualized modems and scheduling APIs that land satellite data directly in cloud object storage.",
+      "market": "Emerging — under $300M/yr but growing as the ground segment becomes cloud infrastructure.",
+      "bottleneck": "Modem virtualization standards; egress economics for high-volume EO downlink.",
+      "industries": ["CLOUD", "SDR", "NETWORKING"],
+      "companyIds": ["aws-ground", "kratos"]
+    },
+    {
+      "id": "vc-processing", "label": "DATA PROCESSING", "layerId": "data-services", "x": 960, "y": 200, "kind": "service",
+      "fn": "Radiometric correction, orthorectification, calibration — turning raw downlink into analysis-ready pixels.",
+      "market": "Mostly bundled into data subscriptions; the cost line every EO operator fights.",
+      "bottleneck": "Compute cost per scene at daily-planet scale; pushing preprocessing onboard is the frontier.",
+      "industries": ["CLOUD COMPUTE", "GEOSPATIAL"],
+      "companyIds": ["planet", "maxar"]
+    },
+    {
+      "id": "vc-analytics", "label": "ANALYTICS / APIS", "layerId": "data-services", "x": 960, "y": 350, "kind": "service",
+      "fn": "Change detection, object tracking, and insight APIs — selling answers instead of images.",
+      "market": "EO analytics ~$4B/yr, where most new sector venture capital concentrates.",
+      "bottleneck": "Labeled training data and buyer education; analytics margins depend on upstream data exclusivity.",
+      "industries": ["ML / AI", "SAAS", "GEOINT"],
+      "companyIds": ["planet", "blacksky", "spire", "iceye", "leolabs"]
+    },
+    {
+      "id": "vc-broadband", "label": "BROADBAND / D2C", "layerId": "end-markets", "x": 1125, "y": 100, "kind": "market",
+      "fn": "Consumer and enterprise connectivity from orbit, now extending direct-to-cell to unmodified phones.",
+      "market": "Starlink ~$8B/yr revenue and 4M+ subscribers; direct-to-cell TAM estimated $50B+.",
+      "bottleneck": "Spectrum coordination with terrestrial carriers; user terminal cost at the low end.",
+      "industries": ["TELECOM", "CONSUMER ISP", "MOBILE"],
+      "companyIds": ["spacex", "ast-spacemobile", "viasat", "iridium"]
+    },
+    {
+      "id": "vc-eo", "label": "EO / CLIMATE", "layerId": "end-markets", "x": 1125, "y": 230, "kind": "market",
+      "fn": "Imagery and climate monitoring for governments, insurers, agriculture and finance.",
+      "market": "~$8B/yr in data and services; climate and insurance are the fastest-growing wedges.",
+      "bottleneck": "Revisit-versus-resolution economics; commercial demand still anchored by government contracts.",
+      "industries": ["INSURANCE", "AGRICULTURE", "CLIMATE"],
+      "companyIds": ["planet", "maxar", "iceye", "spire"]
+    },
+    {
+      "id": "vc-defense", "label": "DEFENSE ISR", "layerId": "end-markets", "x": 1125, "y": 360, "kind": "market",
+      "fn": "Tasked imaging, RF sensing, and missile-warning constellations — the sector's anchor customer.",
+      "market": "US government space spending ~$30B/yr and rising with proliferated architectures.",
+      "bottleneck": "Clearances and classified integration; procurement cycles versus commercial iteration speed.",
+      "industries": ["DEFENSE", "INTELLIGENCE", "C4ISR"],
+      "companyIds": ["blacksky", "maxar", "l3harris", "northrop", "anduril"]
+    },
+    {
+      "id": "vc-gnss", "label": "GNSS / PNT", "layerId": "end-markets", "x": 1125, "y": 490, "kind": "market",
+      "fn": "Positioning, navigation and timing — the invisible utility under logistics, finance and telecom.",
+      "market": "~$1.5T of enabled downstream economic activity rides on GPS-class signals.",
+      "bottleneck": "Jamming and spoofing resilience; LEO-PNT alternatives remain commercially unproven.",
+      "industries": ["LOGISTICS", "FINANCE", "AUTOMOTIVE"],
+      "companyIds": ["lockheed", "spire", "iridium"]
+    }
+  ],
+  "edges": [
+    { "from": "vc-metals", "to": "vc-power" },
+    { "from": "vc-metals", "to": "vc-gnc" },
+    { "from": "vc-semis", "to": "vc-power" },
+    { "from": "vc-semis", "to": "vc-rf" },
+    { "from": "vc-propellants", "to": "vc-thrusters" },
+    { "from": "vc-power", "to": "vc-bus" },
+    { "from": "vc-gnc", "to": "vc-bus" },
+    { "from": "vc-rf", "to": "vc-payload" },
+    { "from": "vc-rf", "to": "vc-bus" },
+    { "from": "vc-thrusters", "to": "vc-bus" },
+    { "from": "vc-bus", "to": "vc-launch" },
+    { "from": "vc-payload", "to": "vc-launch" },
+    { "from": "vc-launch", "to": "vc-groundsta" },
+    { "from": "vc-launch", "to": "vc-missionctl" },
+    { "from": "vc-groundsta", "to": "vc-processing" },
+    { "from": "vc-cloud", "to": "vc-processing" },
+    { "from": "vc-groundsta", "to": "vc-cloud" },
+    { "from": "vc-missionctl", "to": "vc-processing" },
+    { "from": "vc-processing", "to": "vc-analytics" },
+    { "from": "vc-analytics", "to": "vc-eo" },
+    { "from": "vc-analytics", "to": "vc-defense" },
+    { "from": "vc-processing", "to": "vc-broadband" },
+    { "from": "vc-missionctl", "to": "vc-gnss" },
+    { "from": "vc-analytics", "to": "vc-gnss" }
+  ]
+}

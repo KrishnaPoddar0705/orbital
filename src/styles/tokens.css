@@ -1,0 +1,23 @@
+/* ORBITAL design tokens — mission-control graphite + amber */
+:root {
+  --bg: #0a0a0c;
+  --bg-raised: #101014;
+  --surface: #16161c;
+  --surface-hi: #1e1e26;
+
+  --line: rgba(232, 234, 240, 0.12);
+  --line-strong: rgba(232, 234, 240, 0.28);
+
+  --text: #e8eaf0;
+  --text-dim: rgba(232, 234, 240, 0.55);
+  --text-faint: rgba(232, 234, 240, 0.3);
+
+  --accent: #ffb000; /* console amber */
+  --accent-dim: rgba(255, 176, 0, 0.4);
+  --accent-faint: rgba(255, 176, 0, 0.12);
+  --glow: rgba(255, 176, 0, 0.55);
+
+  --ok: #6fe3a5; /* nominal-status green, status dots only */
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* CSS-side outExpo equivalent */
+}

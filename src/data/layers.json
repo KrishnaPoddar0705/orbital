@@ -1,0 +1,134 @@
+[
+  {
+    "id": "raw-materials",
+    "index": 1,
+    "name": "RAW MATERIALS",
+    "tagline": "Everything in orbit began in a mine or a furnace",
+    "narrative": "A spacecraft is a metallurgy problem before it is anything else. Aerospace-grade aluminum and titanium form the primary structure; carbon-fiber composites carry loads where every gram matters. Gallium arsenide grown on germanium substrates converts sunlight at ~30% efficiency. Rare-earth magnets spin the reaction wheels, lithium stores the night-side power, and high-purity copper and specialty semiconductors thread through every subsystem. Supply concentration — GaAs wafers, rare earths, aerospace titanium — is the sector's quietest strategic risk.",
+    "satPartIds": ["sat-bus", "sat-solar-left", "sat-solar-right", "sat-battery"],
+    "metrics": [
+      { "label": "STRUCT MASS FRACTION", "value": "20–25", "unit": "%" },
+      { "label": "GaAs CELL EFFICIENCY", "value": "~30", "unit": "%" },
+      { "label": "Ti-6Al-4V OF AEROSPACE Ti", "value": ">50", "unit": "%" }
+    ],
+    "companyIds": ["redwire", "rocket-lab"],
+    "materialIds": [
+      "al-7075", "ti-6al-4v", "cfrp-m55j", "gaas-tj", "ge-substrate",
+      "rare-earth-ndfeb", "li-ion-cells", "cu-ofhc", "silicon-rad", "kapton-mli"
+    ]
+  },
+  {
+    "id": "components",
+    "index": 2,
+    "name": "COMPONENTS",
+    "tagline": "The merchant supply chain behind every satellite",
+    "narrative": "Below the prime contractors sits a merchant component layer: solar arrays and power systems, star trackers and reaction wheels for attitude control, electric thrusters, radios and phased arrays, flight computers and radiation-tolerant electronics. This layer is consolidating fast — Rocket Lab and Redwire have rolled up components houses (SolAero, Sinclair, ASI…) to sell the whole bus 'picks and shovels' style. Component lead times, not launch, now set many constellation schedules.",
+    "satPartIds": [
+      "sat-solar-left", "sat-solar-right", "sat-battery", "sat-reaction-wheels",
+      "sat-star-tracker", "sat-propulsion", "sat-phased-array", "sat-avionics"
+    ],
+    "metrics": [
+      { "label": "SAT MFG MARKET", "value": "$17", "unit": "B/yr" },
+      { "label": "TYPICAL PART LEAD TIME", "value": "6–18", "unit": "mo" },
+      { "label": "SMALLSAT SHARE OF LAUNCHES", "value": ">90", "unit": "%" }
+    ],
+    "companyIds": ["rocket-lab", "redwire", "honeywell-aero", "mynaric"]
+  },
+  {
+    "id": "spacecraft-systems",
+    "index": 3,
+    "name": "SPACECRAFT SYSTEMS",
+    "tagline": "Integration is the art; the bus is the platform",
+    "narrative": "Components become a spacecraft through systems integration: power, propulsion, attitude control, thermal management, command and data handling, and the payload the whole vehicle exists to serve. The bus is increasingly a product line, not a bespoke build — Airbus's Arrow (OneWeb), Lockheed's LM400, Maxar's 1300-class, and SpaceX's Starlink line (built at >6 per day at peak) mark the shift from craft to manufacturing. Vertical integration versus merchant supply is the defining strategic split.",
+    "satPartIds": [
+      "sat-bus", "sat-payload", "sat-dish", "sat-phased-array", "sat-propulsion",
+      "sat-reaction-wheels", "sat-star-tracker", "sat-battery", "sat-radiators",
+      "sat-avionics", "sat-solar-left", "sat-solar-right"
+    ],
+    "metrics": [
+      { "label": "STARLINK BUILD RATE (PEAK)", "value": ">6", "unit": "sat/day" },
+      { "label": "ACTIVE SATELLITES", "value": "~11k", "unit": "" },
+      { "label": "TYPICAL LEO DESIGN LIFE", "value": "5–7", "unit": "yr" }
+    ],
+    "companyIds": ["spacex", "maxar", "airbus-ds", "lockheed", "northrop", "york-space"]
+  },
+  {
+    "id": "launch-infra",
+    "index": 4,
+    "name": "LAUNCH INFRASTRUCTURE",
+    "tagline": "Reusability collapsed the cost of reaching orbit",
+    "narrative": "Engines, fairings, propellants, pads, integration halls, and range safety — the industrial base that throws mass uphill. Falcon 9 reusability cut effective $/kg to LEO by roughly an order of magnitude versus the Shuttle era, and Starship targets another order. A single booster now reflies 20+ times. The launch market itself is small (~$15B) relative to what it unlocks; its real economic role is as the bottleneck-remover for every layer above it.",
+    "satPartIds": ["sat-bus", "sat-propulsion"],
+    "metrics": [
+      { "label": "F9 COST TO LEO", "value": "~$2.7k", "unit": "/kg" },
+      { "label": "MAX BOOSTER REFLIGHTS", "value": "20+", "unit": "" },
+      { "label": "ORBITAL LAUNCHES 2024", "value": "259", "unit": "" }
+    ],
+    "companyIds": ["spacex", "rocket-lab", "ula", "blue-origin", "firefly", "arianespace"]
+  },
+  {
+    "id": "ground-infra",
+    "index": 5,
+    "name": "GROUND INFRASTRUCTURE",
+    "tagline": "Half the space economy never leaves the ground",
+    "narrative": "Every bit that comes down needs an antenna, and every satellite needs commanding. Ground stations, mission-control software, tracking networks, and — increasingly — cloud-native downlink (AWS Ground Station, Azure Orbital) form the space sector's least glamorous, most durable revenue pool. Ground-segment-as-a-service turned capex into opex: KSAT operates 300+ antennas from the Arctic to Antarctica; virtualized ground software (Kratos, Amazon) is displacing racks of bespoke hardware.",
+    "satPartIds": ["sat-dish", "sat-phased-array", "sat-avionics"],
+    "metrics": [
+      { "label": "GROUND SEGMENT MARKET", "value": "~$150", "unit": "B/yr" },
+      { "label": "KSAT ANTENNAS", "value": "300+", "unit": "" },
+      { "label": "TYPICAL LEO CONTACT WINDOW", "value": "8–12", "unit": "min" }
+    ],
+    "companyIds": ["ksat", "aws-ground", "kratos", "viasat"]
+  },
+  {
+    "id": "data-services",
+    "index": 6,
+    "name": "DATA / SERVICES",
+    "tagline": "Photons to pixels to decisions",
+    "narrative": "Raw downlink is worthless until processed: radiometric correction, orthorectification, analytics, and delivery through APIs. The value migration is relentless — from selling images to selling answers. Planet images the entire Earth landmass daily and sells change detection; Spire sells radio-occultation weather data; LeoLabs sells conjunction warnings. The analytics layer is where software margins meet space capex, and where most new venture capital in the sector now concentrates.",
+    "satPartIds": ["sat-payload", "sat-avionics", "sat-phased-array"],
+    "metrics": [
+      { "label": "EO DATA & SERVICES", "value": "~$8", "unit": "B/yr" },
+      { "label": "PLANET DAILY COVERAGE", "value": "~350M", "unit": "km²" },
+      { "label": "TRACKED OBJECTS >10cm", "value": "~35k", "unit": "" }
+    ],
+    "companyIds": ["planet", "spire", "blacksky", "leolabs", "iceye"]
+  },
+  {
+    "id": "end-markets",
+    "index": 7,
+    "name": "END MARKETS",
+    "tagline": "Where orbital capability becomes terrestrial demand",
+    "narrative": "The demand side: satellite broadband (Starlink passed 4M subscribers), direct-to-cell, GNSS positioning underpinning an estimated $1.5T of downstream economic activity, defense ISR — the sector's anchor customer — plus weather, climate monitoring, precision agriculture, maritime domain awareness, and disaster response. Defense and broadband dominate revenue today; climate and direct-to-cell are the fastest-growing wedges. Every layer below exists because these markets pay.",
+    "satPartIds": ["sat-payload", "sat-phased-array", "sat-dish"],
+    "metrics": [
+      { "label": "GLOBAL SPACE ECONOMY", "value": "$570", "unit": "B" },
+      { "label": "STARLINK SUBSCRIBERS", "value": "4M+", "unit": "" },
+      { "label": "GNSS-ENABLED VALUE", "value": "~$1.5", "unit": "T" }
+    ],
+    "companyIds": ["spacex", "ast-spacemobile", "iridium", "planet", "anduril", "l3harris"]
+  },
+  {
+    "id": "companies",
+    "index": 8,
+    "name": "COMPANIES",
+    "tagline": "The operators of the full stack",
+    "narrative": "The corporate map spans vertically integrated giants (SpaceX builds the rocket, the satellite, the terminal, and sells the service), pure-play launchers, merchant component consolidators, EO analytics specialists, defense primes riding government demand, and ground-network operators. The strategic pattern of the decade: vertical integration wins on cost, merchant supply wins on breadth, and the primes buy what they cannot build. Watch the roll-ups — this layer is consolidating in real time.",
+    "satPartIds": [
+      "sat-bus", "sat-payload", "sat-dish", "sat-phased-array", "sat-propulsion",
+      "sat-reaction-wheels", "sat-star-tracker", "sat-battery", "sat-radiators",
+      "sat-avionics", "sat-solar-left", "sat-solar-right"
+    ],
+    "metrics": [
+      { "label": "SPACEX VALUATION", "value": "~$350", "unit": "B" },
+      { "label": "SECTOR VC 2024", "value": "~$8", "unit": "B" },
+      { "label": "PUBLIC SPACE COS", "value": "60+", "unit": "" }
+    ],
+    "companyIds": [
+      "spacex", "rocket-lab", "planet", "ast-spacemobile", "redwire", "firefly",
+      "blue-origin", "ula", "northrop", "l3harris", "lockheed", "airbus-ds",
+      "ksat", "aws-ground", "viasat", "iridium", "maxar", "blacksky", "spire",
+      "astroscale", "mda", "anduril", "iceye", "kratos"
+    ]
+  }
+]

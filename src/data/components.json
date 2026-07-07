@@ -1,0 +1,170 @@
+[
+  {
+    "id": "sat-bus",
+    "name": "SPACECRAFT BUS",
+    "index": "A-01",
+    "layerIds": ["spacecraft-systems", "raw-materials"],
+    "description": "The load-bearing chassis and utility core: structure, harnessing, thermal paths, and the mounting real estate every other subsystem rents. Bus design fixes the economics of the whole vehicle — mass, volume, and power budgets cascade from here.",
+    "materials": ["al-7075", "cfrp-m55j", "ti-6al-4v", "kapton-mli"],
+    "keySuppliers": ["york-space", "airbus-ds", "maxar", "rocket-lab"],
+    "stats": [
+      { "label": "DRY MASS SHARE", "value": "20–25%" },
+      { "label": "DESIGN LIFE", "value": "5–15 yr" },
+      { "label": "STANDARD LINES", "value": "S-CLASS, Arrow, LM400" }
+    ]
+  },
+  {
+    "id": "sat-solar-left",
+    "name": "SOLAR ARRAY — PORT",
+    "index": "A-02",
+    "layerIds": ["components", "raw-materials"],
+    "description": "Deployable wing of triple-junction GaAs cells on a composite substrate. Deployment is the single most failure-prone mechanical event of the mission — arrays that don't open end missions.",
+    "materials": ["gaas-tj", "ge-substrate", "cfrp-m55j"],
+    "keySuppliers": ["redwire", "rocket-lab"],
+    "stats": [
+      { "label": "CELL EFFICIENCY", "value": "~30%" },
+      { "label": "EOL POWER (SMALLSAT)", "value": "1–20 kW" },
+      { "label": "DEPLOY EVENT", "value": "single-shot pyro/SMA" }
+    ]
+  },
+  {
+    "id": "sat-solar-right",
+    "name": "SOLAR ARRAY — STBD",
+    "index": "A-03",
+    "layerIds": ["components", "raw-materials"],
+    "description": "Starboard power wing, articulated by a solar-array drive assembly that tracks the Sun once per orbit. Roll-out designs (Redwire ROSA) now beat rigid panels on stowed volume.",
+    "materials": ["gaas-tj", "ge-substrate", "cfrp-m55j"],
+    "keySuppliers": ["redwire", "rocket-lab"],
+    "stats": [
+      { "label": "TRACKING", "value": "1 axis, 360°/orbit" },
+      { "label": "ROSA HERITAGE", "value": "ISS iROSA" },
+      { "label": "DEGRADATION", "value": "~2%/yr" }
+    ]
+  },
+  {
+    "id": "sat-dish",
+    "name": "HIGH-GAIN DISH ANTENNA",
+    "index": "A-04",
+    "layerIds": ["ground-infra", "end-markets"],
+    "description": "Parabolic reflector for high-rate downlink and GEO trunk routes. Gain buys data rate: every 3 dB doubles throughput to the same ground station. Composite reflectors hold surface accuracy to fractions of a wavelength.",
+    "materials": ["cfrp-m55j"],
+    "keySuppliers": ["mda", "airbus-ds", "l3harris"],
+    "stats": [
+      { "label": "BAND", "value": "X / Ka" },
+      { "label": "DOWNLINK (KA)", "value": "up to 10 Gbps" },
+      { "label": "SURFACE RMS", "value": "< λ/50" }
+    ]
+  },
+  {
+    "id": "sat-phased-array",
+    "name": "PHASED-ARRAY ANTENNA",
+    "index": "A-05",
+    "layerIds": ["components", "end-markets", "data-services"],
+    "description": "Electronically steered flat panel — hundreds of GaN elements forming and hopping beams with no moving parts. The enabling hardware of Starlink, direct-to-cell, and every proliferated-constellation architecture.",
+    "materials": ["silicon-rad", "cu-ofhc"],
+    "keySuppliers": ["ast-spacemobile", "spacex", "l3harris"],
+    "stats": [
+      { "label": "STEERING", "value": "electronic, ms-scale" },
+      { "label": "BEAMS", "value": "multiple simultaneous" },
+      { "label": "LARGEST FLOWN", "value": "~65 m² (BlueBird)" }
+    ]
+  },
+  {
+    "id": "sat-propulsion",
+    "name": "PROPULSION MODULE",
+    "index": "A-06",
+    "layerIds": ["components", "launch-infra"],
+    "description": "Hall-effect electric thrusters and their propellant system: orbit raising, station-keeping, collision avoidance, and the end-of-life deorbit burn that regulators now demand. Electric propulsion trades thrust for a 10× efficiency gain over chemical.",
+    "materials": ["xenon", "hydrazine", "ti-6al-4v", "rare-earth-ndfeb"],
+    "keySuppliers": ["rocket-lab", "l3harris"],
+    "stats": [
+      { "label": "ISP (HALL)", "value": "1,500–2,000 s" },
+      { "label": "THRUST", "value": "mN class" },
+      { "label": "DEORBIT RULE", "value": "≤5 yr post-mission" }
+    ]
+  },
+  {
+    "id": "sat-reaction-wheels",
+    "name": "REACTION WHEELS",
+    "index": "A-07",
+    "layerIds": ["components"],
+    "description": "Three-plus spinning rotors that pivot the spacecraft by conservation of momentum — no propellant spent. Wheel failures have ended more science missions (Kepler, FUSE) than almost any other component; four wheels fly where three would do.",
+    "materials": ["rare-earth-ndfeb", "al-7075"],
+    "keySuppliers": ["honeywell-aero", "rocket-lab"],
+    "stats": [
+      { "label": "SPEED RANGE", "value": "±6,000 rpm" },
+      { "label": "POINTING", "value": "arcsecond class" },
+      { "label": "REDUNDANCY", "value": "4-for-3 typical" }
+    ]
+  },
+  {
+    "id": "sat-star-tracker",
+    "name": "STAR TRACKER",
+    "index": "A-08",
+    "layerIds": ["components"],
+    "description": "A camera that photographs the star field, matches it against an onboard catalog, and outputs attitude to arcsecond precision — the spacecraft's absolute compass. Paired with gyros for rate, wheels for actuation.",
+    "materials": ["sic-optics", "silicon-rad"],
+    "keySuppliers": ["redwire", "honeywell-aero", "rocket-lab"],
+    "stats": [
+      { "label": "ACCURACY", "value": "1–5 arcsec" },
+      { "label": "CATALOG", "value": "~5,000 stars" },
+      { "label": "UPDATE RATE", "value": "10 Hz" }
+    ]
+  },
+  {
+    "id": "sat-battery",
+    "name": "BATTERY MODULE",
+    "index": "A-09",
+    "layerIds": ["components", "raw-materials"],
+    "description": "Li-ion pack that carries the vehicle through eclipse — in LEO that's ~35 minutes of darkness 15 times a day, roughly 30,000 cycles over a 5-year life. Depth-of-discharge management is the life-limiting discipline.",
+    "materials": ["li-ion-cells", "cu-ofhc", "srp-ammonia"],
+    "keySuppliers": ["redwire", "airbus-ds"],
+    "stats": [
+      { "label": "CYCLES (LEO, 5YR)", "value": "~30,000" },
+      { "label": "TYPICAL DoD", "value": "20–40%" },
+      { "label": "CHEMISTRY", "value": "Li-ion NCA/NMC" }
+    ]
+  },
+  {
+    "id": "sat-radiators",
+    "name": "THERMAL RADIATORS",
+    "index": "A-10",
+    "layerIds": ["components"],
+    "description": "In vacuum the only way to dump heat is to radiate it. Heat pipes ferry waste watts from electronics to white-painted panels that stare at deep space. Thermal, not power, often caps payload duty cycle.",
+    "materials": ["al-7075", "srp-ammonia"],
+    "keySuppliers": ["redwire", "mda"],
+    "stats": [
+      { "label": "SINK TEMP", "value": "2.7 K deep space" },
+      { "label": "SWING", "value": "-150°C ↔ +120°C" },
+      { "label": "REJECTION", "value": "~300 W/m²" }
+    ]
+  },
+  {
+    "id": "sat-payload",
+    "name": "PAYLOAD SENSOR BAY",
+    "index": "A-11",
+    "layerIds": ["data-services", "end-markets"],
+    "description": "The reason the vehicle exists: an imaging telescope, SAR antenna, RF-sensing package, or comms transponder bank. Everything else on this diagram is overhead in service of this volume. Payload capability defines the revenue line.",
+    "materials": ["sic-optics", "cfrp-m55j", "kapton-mli"],
+    "keySuppliers": ["planet", "iceye", "maxar", "blacksky"],
+    "stats": [
+      { "label": "EO RESOLUTION", "value": "30 cm class" },
+      { "label": "SAR MODE", "value": "sub-m, all-weather" },
+      { "label": "COST SHARE", "value": "30–60% of vehicle" }
+    ]
+  },
+  {
+    "id": "sat-avionics",
+    "name": "AVIONICS / FLIGHT COMPUTER",
+    "index": "A-12",
+    "layerIds": ["components", "data-services", "ground-infra"],
+    "description": "Command and data handling: the rad-tolerant computer that runs the vehicle, executes ground commands, manages faults autonomously, and increasingly runs onboard ML to triage data before precious downlink.",
+    "materials": ["silicon-rad", "cu-ofhc"],
+    "keySuppliers": ["honeywell-aero", "kratos", "rocket-lab"],
+    "stats": [
+      { "label": "HERITAGE CPU", "value": "RAD750 → RISC-V" },
+      { "label": "AUTONOMY", "value": "safe-mode + FDIR" },
+      { "label": "EDGE COMPUTE", "value": "onboard ML triage" }
+    ]
+  }
+]
