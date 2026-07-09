@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Large local media (screen recordings) — never commit
+*.mov
+*.mp4
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

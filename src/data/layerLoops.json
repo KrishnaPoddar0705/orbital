@@ -1,0 +1,154 @@
+{
+  "1": {
+    "investigationTitle": "The hidden choke point",
+    "predict": {
+      "prompt": "GaAs solar cell supply — concentrated or commoditized?",
+      "options": ["Concentrated", "Commoditized"],
+      "correct": "Concentrated"
+    },
+    "delta": {
+      "wrong": "Supply concentration is the sector's quietest strategic risk — a handful of epitaxy houses worldwide control GaAs-on-germanium wafers.",
+      "right": "Correct — GaAs supply is highly concentrated, not a commodity market."
+    },
+    "truth": "Every satellite starts as a mining problem.",
+    "provePrompt": "In one sentence: why is every satellite a mining problem?",
+    "modelAnswer": "Every satellite starts as a mining and metallurgy problem before it is an engineering problem.",
+    "finalMissionCard": {
+      "label": "RAW MATERIALS",
+      "bottleneck": "Aerospace titanium and GaAs epitaxy — supply concentrated among few suppliers"
+    }
+  },
+  "2": {
+    "investigationTitle": "The parts nobody sees",
+    "predict": {
+      "prompt": "Bigger constraint for constellations: launch availability or component lead times?",
+      "options": ["Launch availability", "Component lead times"],
+      "correct": "Component lead times"
+    },
+    "delta": {
+      "wrong": "Launch gets the attention, but component lead times quietly gate constellation schedules.",
+      "right": "Correct — the supply chain gates the schedule before the launchpad does."
+    },
+    "truth": "The schedule dies in the supply chain before it dies on the launchpad.",
+    "provePrompt": "In one sentence: why are components a bottleneck?",
+    "modelAnswer": "Merchant component lead times — not launch slots — now set when constellations can fly.",
+    "finalMissionCard": {
+      "label": "COMPONENTS",
+      "bottleneck": "Component lead times (6–18 mo) gate constellation schedules"
+    }
+  },
+  "3": {
+    "investigationTitle": "Where integration becomes power",
+    "predict": {
+      "prompt": "Satellite manufacturing — shifting toward bespoke craft or product lines?",
+      "options": ["Bespoke craft", "Product lines"],
+      "correct": "Product lines"
+    },
+    "delta": {
+      "wrong": "The bus is increasingly a product line, not a bespoke build — Starlink builds >6 satellites per day at peak.",
+      "right": "Correct — manufacturing throughput is replacing one-off craft integration."
+    },
+    "truth": "A satellite bus is the iPhone chassis of orbit.",
+    "provePrompt": "In one sentence: what is a satellite bus?",
+    "modelAnswer": "A satellite bus is the integrated platform — increasingly a product line, not a bespoke build.",
+    "finalMissionCard": {
+      "label": "SPACECRAFT SYSTEMS",
+      "bottleneck": "Integration and test throughput — thermal-vac chambers are the shared queue"
+    }
+  },
+  "4": {
+    "investigationTitle": "The bottleneck that stopped being the business",
+    "predict": {
+      "prompt": "Is launch where the money pools in the space economy?",
+      "options": ["Yes", "No"],
+      "correct": "No"
+    },
+    "delta": {
+      "wrong": "Launch is famous, but not always where the money pools. Launch is ~$15B/yr — ground segment is ~$150B/yr.",
+      "right": "Correct — launch is the bottleneck-remover that unlocks everything above it."
+    },
+    "truth": "Launch is famous, but not always where the money pools.",
+    "provePrompt": "In one sentence: why is launch a bottleneck-remover?",
+    "modelAnswer": "Launch is the bottleneck-remover (~$15B) that unlocks the much larger economy above it.",
+    "finalMissionCard": {
+      "label": "LAUNCH INFRASTRUCTURE",
+      "bottleneck": "Heavy-lift capacity and pad turnaround before Starship reaches cadence"
+    }
+  },
+  "5": {
+    "investigationTitle": "The space economy on Earth",
+    "predict": {
+      "prompt": "Ground segment market — larger or smaller than launch (~$150B vs ~$15B)?",
+      "options": ["Larger", "Smaller"],
+      "correct": "Larger"
+    },
+    "delta": {
+      "wrong": "Half the space economy never leaves Earth — ground segment (~$150B) dwarfs launch (~$15B).",
+      "right": "Correct — ground infrastructure is the sector's least glamorous, most durable revenue pool."
+    },
+    "truth": "Half the space economy never leaves Earth.",
+    "provePrompt": "In one sentence: why does half the space economy never leave Earth?",
+    "modelAnswer": "Ground stations, mission control, and cloud downlink form a ~$150B segment that never leaves Earth.",
+    "finalMissionCard": {
+      "label": "GROUND INFRASTRUCTURE",
+      "bottleneck": "Trained operators don't scale to 10,000-satellite fleets — autonomy is the forced move"
+    }
+  },
+  "6": {
+    "investigationTitle": "From pixels to decisions",
+    "predict": {
+      "prompt": "Do EO companies primarily sell images or answers?",
+      "options": ["Images", "Answers"],
+      "correct": "Answers"
+    },
+    "delta": {
+      "wrong": "The money is not in images. It is in answers — change detection, analytics, and insight APIs.",
+      "right": "Correct — value migrated from selling images to selling answers."
+    },
+    "truth": "The money is not in images. It is in answers.",
+    "provePrompt": "In one sentence: where do software margins meet space capex?",
+    "modelAnswer": "Raw downlink is worthless until processed — the value migrated from images to answers and APIs.",
+    "finalMissionCard": {
+      "label": "DATA / SERVICES",
+      "bottleneck": "Labeled training data and buyer education; analytics margins depend on data exclusivity"
+    }
+  },
+  "7": {
+    "investigationTitle": "Who actually pays",
+    "predict": {
+      "prompt": "Today's anchor demand: defense ISR or consumer broadband?",
+      "options": ["Defense ISR", "Consumer broadband"],
+      "correct": "Defense ISR"
+    },
+    "delta": {
+      "wrong": "Defense ISR is the sector's anchor customer today — broadband (Starlink 4M+ subs) is the fastest-growing wedge.",
+      "right": "Correct — government defense spending anchors demand; every layer below exists because these markets pay."
+    },
+    "truth": "Space becomes valuable only when Earth pays.",
+    "provePrompt": "In one sentence: why does every layer below exist?",
+    "modelAnswer": "Defense ISR and broadband anchor demand today; every layer below exists because these markets pay.",
+    "finalMissionCard": {
+      "label": "END MARKETS",
+      "bottleneck": "Commercial demand still anchored by government contracts"
+    }
+  },
+  "8": {
+    "investigationTitle": "Who captures the stack",
+    "predict": {
+      "prompt": "More vertically integrated: SpaceX or Rocket Lab?",
+      "options": ["SpaceX", "Rocket Lab"],
+      "correct": "SpaceX"
+    },
+    "delta": {
+      "wrong": "SpaceX builds the rocket, satellite, terminal, and service — Rocket Lab is consolidating components but remains narrower.",
+      "right": "Correct — SpaceX spans the full stack; vertical integration wins on cost."
+    },
+    "truth": "Vertical integration is a cost weapon; merchant supply is an options weapon.",
+    "provePrompt": "In one sentence: vertical integration vs merchant supply — which wins?",
+    "modelAnswer": "Vertical integration wins on cost; merchant supply wins on breadth — the sector is consolidating both ways.",
+    "finalMissionCard": {
+      "label": "COMPANIES",
+      "bottleneck": "Roll-up consolidation in real time — primes buy what they cannot build"
+    }
+  }
+}

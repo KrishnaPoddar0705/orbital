@@ -43,6 +43,8 @@ export default function App() {
 
   useEffect(() => {
     if (bpOnly) return
+    // start assembled at the top before the scroll observer reads any position
+    window.scrollTo(0, 0)
     const scope = createScope({ root: rootRef }).add(() => {
       // the master timeline must be built AFTER boot: boot tweens the same
       // POSES properties, and anime's replace-composition would cancel the
